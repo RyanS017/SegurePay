@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SegurePay - Cadastro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/index.css">
+    <link rel="stylesheet" href="../css/signup.css">
+</head>
+<body>
+    <nav>
+        <a class="logo" href="/">
+            <img src="../css/img/logo.png" alt="SegurePay Logo" class="logo-img">
+            SEGURE PAY
+        </a>
+        <ul class="nav-menu">
+            <li><a href="../index.html">Início</a></li>
+            <li><a href="./support.html">Suporte</a></li>
+            <li><a href="./signin.html">Login</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="form-container">
+            <div class="form-card">
+                <h1 class="form-title">Cadastrar</h1>
+
+                <div id="msgError" class="msg-error"></div>
+                <div id="msgSuccess" class="msg-success"></div>
+
+                <div class="label-float">
+                    <input type="text" id="nome" placeholder=" " required />
+                    <label id="labelNome" for="nome">Nome</label>
+                </div>
+
+                <div class="label-float">
+                    <input type="email" id="usuario" placeholder=" " required />
+                    <label id="labelUsuario" for="usuario">E-mail</label>
+                </div>
+
+                <div class="label-float">
+                    <input type="password" id="senha" placeholder=" " required />
+                    <label id="labelSenha" for="senha">Senha</label>
+                </div>
+
+                <div class="label-float">
+                    <input type="password" id="confirmSenha" placeholder=" " required />
+                    <label id="labelConfirmSenha" for="confirmSenha">Confirmar Senha</label>
+                </div>
+
+                <button class="form-button" onclick="cadastrar()">Cadastrar</button>
+
+                <div class="form-divider"></div>
+
+                <p class="form-footer">
+                    Já tem uma conta?
+                    <a href="./signin.html">Faça login</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/signup.js"></script>
+</body>
+</html>

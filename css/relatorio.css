@@ -1,0 +1,288 @@
+:root{
+  --bg:#CFD3D8;
+  --chat-bg:#ffffff;
+  --accent:#ffffff;
+  --sent:#dcf8c6;
+  --received:hsl(0, 0%, 100%);
+  --muted:#000000;
+  --card-radius:14px;
+}
+
+
+body {
+    margin: 0;
+    display: flex;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    height:100%;
+    font-family:Inter, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color:#222;
+    background:var(--bg);
+    
+}
+
+.layout{
+    display:flex;
+    min-height:100vh;
+}
+
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  background:#4E6A89;
+  border-right:1px solid #823333;
+  padding:20px;
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.sidebar h3{
+    margin:0 0 6px 0;
+    font-size:13px;
+    color:#ffffff
+    
+}
+
+.sidebar ul{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar ul li {
+  padding: 10px;
+  margin: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--accent);
+  background: transparent;
+  transition: background .18s, color .12s, transform .06s;
+  font-weight: 600;
+}
+
+.sidebar ul li a {
+  color: inherit;
+  text-decoration: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sidebar li{
+    padding:10px;
+    border-radius:8px;
+    color:#ffffff;
+    font-size:14px
+}
+
+.sidebar li:hover{
+    background:var(--accent);
+    color:#000
+}
+
+.sidebar li.active{
+    background-color: #e9f1ff;
+      color: #007bff;
+      font-weight: bold;
+}
+
+.sidebar a{
+    color:inherit;
+    text-decoration:none;
+    display:block
+}
+
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto auto;
+  gap: 20px;
+}
+
+/* BOTÕES */
+.import-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--chat-bg);
+  border: 2px solid rgba(0,0,0,0.06);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .15s;
+}
+
+.import-btn:hover {
+  background: #f5f5f5;
+}
+
+.card {
+  background-color: #0e2a47;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+
+.card.large {
+  grid-column: span 2;
+  margin-left: 20px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  display: flex;
+  text-align: center;       
+  flex-direction: column;    
+  height: 100%;              
+}
+.card.small {
+  height: 150px;
+  margin-top: 10px;
+}
+
+
+.card h3 {
+  margin: 0;
+  font-size: 14px;
+  color: #ffffff;
+}
+
+.metric {
+  margin-top: 20px;
+}
+
+.metric .value {
+  font-size: 32px;
+  font-weight: bold;
+  display: block;
+}
+
+.metric .label {
+  font-size: 12px;
+  color: #cccccc;
+}
+
+.valuegreenlarge {
+  color: #00ff99;
+  font-size: 90px;
+
+}
+
+.metric .labelgreen {
+  font-size: 12px;
+  color: #cccccc;
+  font-size: 30px;
+}
+
+.purple {
+  color: #aa88ff;
+}
+
+.source-line {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: white;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  background-color: #00ccff;
+  border-radius: 50%;
+}
+
+.right {
+  margin-left: auto;
+    font-size: 40px;
+}
+
+.warning {
+  color: #ffe066;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.chart-placeholder {
+  margin-top: 20px;
+  height: 150px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.chart-card{
+   display:flex; 
+   flex-direction:column; 
+   gap:8px; align-items:stretch; 
+   justify-content:flex-start; 
+   padding:14px; 
+   box-sizing:border-box; 
+  }
+
+/* ajusta grid da dashboard para acomodar 4 gráficos responsivos */
+.dashboard{
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:18px;
+}
+
+/* telas grandes */
+@media (min-width:1200px){
+  .dashboard{ grid-template-columns: repeat(4, 1fr); }
+}
+
+/* mobile */
+@media (max-width:900px){
+  .dashboard{ grid-template-columns: 1fr; }
+  .chart-card canvas{ width:100% !important; height:auto !important; }
+}
+
+/* mobile: esconder lista e possibilitar botão para abrir (simples) */
+@media (max-width:900px){
+  .contacts-list{display:none}
+  .chat-app{
+    height:100vh;
+    border-radius:0;
+    max-width:100%
+}
+}
+
+/* mantém scroll agradável */
+.contacts-list::-webkit-scrollbar, .messages::-webkit-scrollbar{width:8px}
+.contacts-list::-webkit-scrollbar-thumb, .messages::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.06);border-radius:8px}
+
+/* Espaçamento entre sidebar e área principal */
+.main-content{
+  flex: 1;
+  padding: 28px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* Garante que o dashboard não fique colado na sidebar */
+.dashboard{
+  gap: 18px;
+  margin-top: 6px;
+}
+
+/* Ajustes visuais dos cards para dar folga interna */
+.chart-card{ padding: 18px; }
+
+/* Responsividade: em telas pequenas reduz o padding para aproveitar espaço */
+@media (max-width: 900px){
+  .main-content{ padding-left: 12px; padding-right: 12px; padding-top: 16px; }
+  .sidebar{ height: auto; }
+}
